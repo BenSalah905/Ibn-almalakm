@@ -1,0 +1,785 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>ابن الملاكم البوفيشي</title>
+<link href="https://fonts.googleapis.com/css2?family=Amiri:wght@400;700&family=Cairo:wght@300;400;600;700;900&display=swap" rel="stylesheet">
+<style>
+  :root {
+    --gold: #c9a84c;
+    --gold-light: #e8c97a;
+    --dark: #0a0a0a;
+    --dark2: #111111;
+    --dark3: #1a1a1a;
+    --text: #e8e0d0;
+    --text-muted: #8a7f6e;
+    --accent: #8b1a1a;
+  }
+
+  * { margin: 0; padding: 0; box-sizing: border-box; }
+
+  body {
+    background: var(--dark);
+    color: var(--text);
+    font-family: 'Cairo', sans-serif;
+    overflow-x: hidden;
+  }
+
+  /* Grain overlay */
+  body::before {
+    content: '';
+    position: fixed;
+    inset: 0;
+    background-image: url("data:image/svg+xml,%3Csvg viewBox='0 0 200 200' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='noise'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.9' numOctaves='4' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23noise)' opacity='0.03'/%3E%3C/svg%3E");
+    pointer-events: none;
+    z-index: 999;
+    opacity: 0.4;
+  }
+
+  /* HEADER */
+  header {
+    position: relative;
+    min-height: 100vh;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    text-align: center;
+    padding: 2rem;
+    overflow: hidden;
+  }
+
+  header::before {
+    content: '';
+    position: absolute;
+    inset: 0;
+    background: radial-gradient(ellipse 80% 60% at 50% 40%, #2a1a00 0%, #0a0a0a 70%);
+  }
+
+  .header-ornament {
+    position: absolute;
+    width: 600px;
+    height: 600px;
+    border-radius: 50%;
+    border: 1px solid rgba(201,168,76,0.08);
+    top: 50%;
+    left: 50%;
+    transform: translate(-50%, -50%);
+    animation: pulse-ring 4s ease-in-out infinite;
+  }
+  .header-ornament:nth-child(2) { width: 450px; height: 450px; animation-delay: 1s; border-color: rgba(201,168,76,0.12); }
+  .header-ornament:nth-child(3) { width: 300px; height: 300px; animation-delay: 2s; border-color: rgba(201,168,76,0.18); }
+
+  @keyframes pulse-ring {
+    0%, 100% { transform: translate(-50%, -50%) scale(1); opacity: 1; }
+    50% { transform: translate(-50%, -50%) scale(1.03); opacity: 0.6; }
+  }
+
+  .header-content { position: relative; z-index: 2; }
+
+  .bismillah {
+    font-family: 'Amiri', serif;
+    font-size: clamp(1rem, 3vw, 1.4rem);
+    color: var(--gold);
+    letter-spacing: 0.1em;
+    margin-bottom: 2rem;
+    opacity: 0;
+    animation: fadeDown 1s ease 0.3s forwards;
+  }
+
+  .site-title {
+    font-family: 'Amiri', serif;
+    font-size: clamp(2.5rem, 8vw, 5rem);
+    font-weight: 700;
+    color: var(--text);
+    line-height: 1.2;
+    margin-bottom: 0.5rem;
+    opacity: 0;
+    animation: fadeDown 1s ease 0.6s forwards;
+  }
+
+  .site-title span {
+    display: block;
+    color: var(--gold);
+    font-size: 0.6em;
+  }
+
+  .divider-ornament {
+    display: flex;
+    align-items: center;
+    gap: 1rem;
+    justify-content: center;
+    margin: 1.5rem 0;
+    opacity: 0;
+    animation: fadeDown 1s ease 0.9s forwards;
+  }
+  .divider-ornament::before,
+  .divider-ornament::after {
+    content: '';
+    width: 80px;
+    height: 1px;
+    background: linear-gradient(to right, transparent, var(--gold));
+  }
+  .divider-ornament::after { background: linear-gradient(to left, transparent, var(--gold)); }
+  .divider-ornament .diamond {
+    width: 8px; height: 8px;
+    background: var(--gold);
+    transform: rotate(45deg);
+  }
+
+  .tagline {
+    font-size: clamp(0.9rem, 2.5vw, 1.1rem);
+    color: var(--text-muted);
+    max-width: 500px;
+    line-height: 2;
+    opacity: 0;
+    animation: fadeDown 1s ease 1.2s forwards;
+  }
+
+  .scroll-hint {
+    position: absolute;
+    bottom: 2rem;
+    left: 50%;
+    transform: translateX(-50%);
+    color: var(--gold);
+    font-size: 0.8rem;
+    opacity: 0;
+    animation: fadeDown 1s ease 2s forwards, bob 2s ease-in-out 3s infinite;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 0.5rem;
+  }
+  @keyframes bob {
+    0%, 100% { transform: translateX(-50%) translateY(0); }
+    50% { transform: translateX(-50%) translateY(6px); }
+  }
+
+  /* NAV */
+  nav {
+    position: sticky;
+    top: 0;
+    z-index: 100;
+    background: rgba(10,10,10,0.95);
+    backdrop-filter: blur(10px);
+    border-bottom: 1px solid rgba(201,168,76,0.2);
+    padding: 1rem 2rem;
+  }
+
+  .nav-inner {
+    max-width: 1100px;
+    margin: 0 auto;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    flex-wrap: wrap;
+    gap: 1rem;
+  }
+
+  .nav-logo {
+    font-family: 'Amiri', serif;
+    font-size: 1.1rem;
+    color: var(--gold);
+    font-weight: 700;
+  }
+
+  .nav-links {
+    display: flex;
+    gap: 0.5rem;
+    flex-wrap: wrap;
+  }
+
+  .nav-links a {
+    color: var(--text-muted);
+    text-decoration: none;
+    font-size: 0.85rem;
+    padding: 0.4rem 0.9rem;
+    border-radius: 2px;
+    transition: all 0.3s;
+    border: 1px solid transparent;
+  }
+  .nav-links a:hover {
+    color: var(--gold);
+    border-color: rgba(201,168,76,0.3);
+    background: rgba(201,168,76,0.05);
+  }
+
+  /* SECTIONS */
+  section {
+    max-width: 1100px;
+    margin: 0 auto;
+    padding: 5rem 2rem;
+  }
+
+  .section-header {
+    display: flex;
+    align-items: center;
+    gap: 1.5rem;
+    margin-bottom: 3rem;
+  }
+
+  .section-number {
+    font-family: 'Amiri', serif;
+    font-size: 3rem;
+    color: rgba(201,168,76,0.15);
+    font-weight: 700;
+    line-height: 1;
+    min-width: 60px;
+  }
+
+  .section-title-group h2 {
+    font-family: 'Amiri', serif;
+    font-size: clamp(1.5rem, 4vw, 2rem);
+    color: var(--text);
+    margin-bottom: 0.3rem;
+  }
+
+  .section-title-group p {
+    color: var(--gold);
+    font-size: 0.8rem;
+    letter-spacing: 0.15em;
+    text-transform: uppercase;
+  }
+
+  /* CARDS GRID */
+  .cards-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fill, minmax(280px, 1fr));
+    gap: 1.5rem;
+  }
+
+  .card {
+    background: var(--dark2);
+    border: 1px solid rgba(201,168,76,0.1);
+    padding: 2rem;
+    position: relative;
+    overflow: hidden;
+    transition: all 0.4s;
+    cursor: pointer;
+  }
+
+  .card::before {
+    content: '';
+    position: absolute;
+    top: 0; right: 0;
+    width: 3px;
+    height: 0;
+    background: var(--gold);
+    transition: height 0.4s;
+  }
+
+  .card:hover {
+    border-color: rgba(201,168,76,0.3);
+    transform: translateY(-4px);
+    box-shadow: 0 20px 40px rgba(0,0,0,0.4);
+  }
+  .card:hover::before { height: 100%; }
+
+  .card-icon {
+    font-size: 2rem;
+    margin-bottom: 1rem;
+    display: block;
+  }
+
+  .card h3 {
+    font-size: 1.1rem;
+    color: var(--text);
+    margin-bottom: 0.7rem;
+    font-weight: 600;
+  }
+
+  .card p {
+    color: var(--text-muted);
+    font-size: 0.88rem;
+    line-height: 1.8;
+  }
+
+  .card-tag {
+    display: inline-block;
+    margin-top: 1rem;
+    padding: 0.25rem 0.75rem;
+    background: rgba(201,168,76,0.08);
+    border: 1px solid rgba(201,168,76,0.2);
+    color: var(--gold);
+    font-size: 0.75rem;
+    border-radius: 2px;
+  }
+
+  /* QUOTE SECTION */
+  .quote-section {
+    background: var(--dark2);
+    border-right: 3px solid var(--gold);
+    padding: 3rem;
+    margin: 2rem 0;
+    position: relative;
+  }
+
+  .quote-section::before {
+    content: '❝';
+    position: absolute;
+    top: -1rem;
+    right: 2rem;
+    font-size: 5rem;
+    color: rgba(201,168,76,0.1);
+    font-family: serif;
+    line-height: 1;
+  }
+
+  .quote-text {
+    font-family: 'Amiri', serif;
+    font-size: clamp(1.1rem, 3vw, 1.5rem);
+    color: var(--text);
+    line-height: 2;
+    margin-bottom: 1rem;
+  }
+
+  .quote-author {
+    color: var(--gold);
+    font-size: 0.85rem;
+  }
+
+  /* SERVICES */
+  .services-list {
+    display: grid;
+    grid-template-columns: repeat(auto-fill, minmax(240px, 1fr));
+    gap: 1rem;
+  }
+
+  .service-item {
+    display: flex;
+    align-items: flex-start;
+    gap: 1rem;
+    padding: 1.5rem;
+    background: var(--dark2);
+    border: 1px solid rgba(201,168,76,0.08);
+    transition: all 0.3s;
+  }
+
+  .service-item:hover {
+    border-color: rgba(201,168,76,0.25);
+    background: var(--dark3);
+  }
+
+  .service-icon {
+    font-size: 1.5rem;
+    min-width: 2rem;
+  }
+
+  .service-item h4 {
+    font-size: 0.95rem;
+    color: var(--text);
+    margin-bottom: 0.3rem;
+  }
+  .service-item p {
+    font-size: 0.8rem;
+    color: var(--text-muted);
+    line-height: 1.7;
+  }
+
+  /* CONTACT */
+  .contact-box {
+    background: linear-gradient(135deg, var(--dark2) 0%, var(--dark3) 100%);
+    border: 1px solid rgba(201,168,76,0.15);
+    padding: 3rem;
+    text-align: center;
+    position: relative;
+    overflow: hidden;
+  }
+
+  .contact-box::before {
+    content: '';
+    position: absolute;
+    width: 300px; height: 300px;
+    border-radius: 50%;
+    background: radial-gradient(circle, rgba(201,168,76,0.05) 0%, transparent 70%);
+    top: -100px; left: 50%;
+    transform: translateX(-50%);
+  }
+
+  .contact-box h3 {
+    font-family: 'Amiri', serif;
+    font-size: 1.8rem;
+    color: var(--text);
+    margin-bottom: 1rem;
+    position: relative;
+  }
+
+  .contact-box p {
+    color: var(--text-muted);
+    margin-bottom: 2rem;
+    line-height: 2;
+    position: relative;
+  }
+
+  .contact-links {
+    display: flex;
+    gap: 1rem;
+    justify-content: center;
+    flex-wrap: wrap;
+    position: relative;
+  }
+
+  .btn {
+    display: inline-flex;
+    align-items: center;
+    gap: 0.5rem;
+    padding: 0.8rem 2rem;
+    font-family: 'Cairo', sans-serif;
+    font-size: 0.9rem;
+    text-decoration: none;
+    transition: all 0.3s;
+    cursor: pointer;
+    border: none;
+  }
+
+  .btn-gold {
+    background: var(--gold);
+    color: var(--dark);
+    font-weight: 700;
+  }
+  .btn-gold:hover {
+    background: var(--gold-light);
+    transform: translateY(-2px);
+    box-shadow: 0 8px 24px rgba(201,168,76,0.3);
+  }
+
+  .btn-outline {
+    background: transparent;
+    color: var(--gold);
+    border: 1px solid var(--gold);
+  }
+  .btn-outline:hover {
+    background: rgba(201,168,76,0.1);
+    transform: translateY(-2px);
+  }
+
+  /* SEPARATOR */
+  .sep {
+    border: none;
+    height: 1px;
+    background: linear-gradient(to right, transparent, rgba(201,168,76,0.2), transparent);
+    margin: 0 2rem;
+  }
+
+  /* FOOTER */
+  footer {
+    text-align: center;
+    padding: 3rem 2rem;
+    color: var(--text-muted);
+    font-size: 0.82rem;
+    border-top: 1px solid rgba(201,168,76,0.08);
+  }
+
+  footer .footer-name {
+    font-family: 'Amiri', serif;
+    font-size: 1.2rem;
+    color: var(--gold);
+    display: block;
+    margin-bottom: 0.5rem;
+  }
+
+  /* ANIMATIONS */
+  @keyframes fadeDown {
+    from { opacity: 0; transform: translateY(-20px); }
+    to { opacity: 1; transform: translateY(0); }
+  }
+
+  .reveal {
+    opacity: 0;
+    transform: translateY(30px);
+    transition: all 0.7s ease;
+  }
+  .reveal.visible {
+    opacity: 1;
+    transform: translateY(0);
+  }
+
+  /* MOBILE */
+  @media (max-width: 600px) {
+    .nav-links { display: none; }
+    .cards-grid { grid-template-columns: 1fr; }
+    .services-list { grid-template-columns: 1fr; }
+    .quote-section { padding: 2rem; }
+    .contact-box { padding: 2rem 1.5rem; }
+  }
+</style>
+</head>
+<body>
+
+<!-- HEADER -->
+<header>
+  <div class="header-ornament"></div>
+  <div class="header-ornament"></div>
+  <div class="header-ornament"></div>
+  <div class="header-content">
+    <p class="bismillah">بسم الله الرحمن الرحيم</p>
+    <h1 class="site-title">
+      ابن الملاكم
+      <span>البوفيشي</span>
+    </h1>
+    <div class="divider-ornament"><div class="diamond"></div></div>
+    <p class="tagline">مدوّن · مفكّر · مبدع<br>خواطر من القلب، أفكار للعقل، نور من الإيمان</p>
+  </div>
+  <div class="scroll-hint">
+    <span>↓</span>
+    <span>استكشف</span>
+  </div>
+</header>
+
+<!-- NAV -->
+<nav>
+  <div class="nav-inner">
+    <span class="nav-logo">ابن الملاكم البوفيشي</span>
+    <div class="nav-links">
+      <a href="#khatir">خواطر</a>
+      <a href="#islami">إسلامي</a>
+      <a href="#shier">شعر</a>
+      <a href="#ikhtira3">اختراعات</a>
+      <a href="#services">خدمات</a>
+      <a href="#contact">تواصل</a>
+    </div>
+  </div>
+</nav>
+
+<!-- SECTION 1: خواطر ومدوّنة -->
+<section id="khatir">
+  <div class="section-header reveal">
+    <div class="section-number">٠١</div>
+    <div class="section-title-group">
+      <h2>خواطر ومدوّنة</h2>
+      <p>أفكار شخصية وتأملات في الحياة</p>
+    </div>
+  </div>
+
+  <div class="quote-section reveal">
+    <p class="quote-text">الطيّب يتعلّم بالجرح لا بالكتب — يعطي ويعطي حتى يفهم أن بعض القلوب لا تستحق هذا العطاء. وحين ينسحب لا يكون قد تغيّر، بل نضج.</p>
+    <p class="quote-author">— ابن الملاكم البوفيشي</p>
+  </div>
+
+  <div class="cards-grid">
+    <div class="card reveal">
+      <span class="card-icon">🖊️</span>
+      <h3>خاطرة اليوم</h3>
+      <p>الانسحاب من من يستنزفك ليس هروباً — بل هو صون للطاقة التي تحتاجها لبناء حياتك.</p>
+      <span class="card-tag">خاطرة</span>
+    </div>
+    <div class="card reveal">
+      <span class="card-icon">🌿</span>
+      <h3>التأمل في الحياة</h3>
+      <p>أفكار تنبع من تجربة حقيقية في أرض بوفيشة الطيبة — بين السهول والبحر والناس.</p>
+      <span class="card-tag">مدوّنة</span>
+    </div>
+    <div class="card reveal">
+      <span class="card-icon">💡</span>
+      <h3>أفكار للتطوير</h3>
+      <p>رؤى عملية في تطوير الذات وبناء المشاريع والنجاح بعيداً عن الطرق المطروقة.</p>
+      <span class="card-tag">تطوير</span>
+    </div>
+  </div>
+</section>
+
+<hr class="sep">
+
+<!-- SECTION 2: المحتوى الإسلامي -->
+<section id="islami">
+  <div class="section-header reveal">
+    <div class="section-number">٠٢</div>
+    <div class="section-title-group">
+      <h2>المحتوى الإسلامي</h2>
+      <p>نور من القرآن والسنة</p>
+    </div>
+  </div>
+
+  <div class="cards-grid">
+    <div class="card reveal">
+      <span class="card-icon">📖</span>
+      <h3>تدبّر آية</h3>
+      <p>وقفات مع آيات القرآن الكريم — تدبّر وتأمّل وربط بالواقع المعاش.</p>
+      <span class="card-tag">قرآن</span>
+    </div>
+    <div class="card reveal">
+      <span class="card-icon">☀️</span>
+      <h3>أذكار وأدعية</h3>
+      <p>مجموعة من الأذكار والأدعية المأثورة لتنوير القلب وتحصين النفس.</p>
+      <span class="card-tag">أذكار</span>
+    </div>
+    <div class="card reveal">
+      <span class="card-icon">🕌</span>
+      <h3>فقه الحياة</h3>
+      <p>كيف يعيش المسلم دينه في كل تفصيل من تفاصيل يومه — تجارةً وعلاقاتٍ وعملاً.</p>
+      <span class="card-tag">إسلامي</span>
+    </div>
+  </div>
+</section>
+
+<hr class="sep">
+
+<!-- SECTION 3: الشعر -->
+<section id="shier">
+  <div class="section-header reveal">
+    <div class="section-number">٠٣</div>
+    <div class="section-title-group">
+      <h2>الشعر والأدب</h2>
+      <p>كلمات تنبض بالجمال</p>
+    </div>
+  </div>
+
+  <div class="quote-section reveal">
+    <p class="quote-text">
+      أنا ابنُ أرضٍ مالحٍ ريحُها العليل<br>
+      وقلبي كالزيتونة في الجبل الجليل<br>
+      أكتبُ ما تُمليه الروحُ لا القريض<br>
+      وأنشدُ للحياةِ مزاماً وترتيل
+    </p>
+    <p class="quote-author">— من قصائد ابن الملاكم البوفيشي</p>
+  </div>
+
+  <div class="cards-grid">
+    <div class="card reveal">
+      <span class="card-icon">✍️</span>
+      <h3>قصائد عمودية</h3>
+      <p>شعر على الأوزان الكلاسيكية — من بحر الطويل إلى الكامل والمتقارب.</p>
+      <span class="card-tag">شعر</span>
+    </div>
+    <div class="card reveal">
+      <span class="card-icon">🌊</span>
+      <h3>خواطر شعرية</h3>
+      <p>نثر شعري يجمع بين الجمال اللغوي والعمق الفكري والصدق العاطفي.</p>
+      <span class="card-tag">نثر</span>
+    </div>
+  </div>
+</section>
+
+<hr class="sep">
+
+<!-- SECTION 4: اختراعات وأفكار -->
+<section id="ikhtira3">
+  <div class="section-header reveal">
+    <div class="section-number">٠٤</div>
+    <div class="section-title-group">
+      <h2>اختراعات وأفكار إبداعية</h2>
+      <p>عقل لا يتوقف عن التفكير</p>
+    </div>
+  </div>
+
+  <div class="cards-grid">
+    <div class="card reveal">
+      <span class="card-icon">⚙️</span>
+      <h3>مشاريع رقمية</h3>
+      <p>تطبيقات ومواقع وأدوات رقمية تُبنى من الصفر بأفكار أصيلة وحلول عملية.</p>
+      <span class="card-tag">تقنية</span>
+    </div>
+    <div class="card reveal">
+      <span class="card-icon">🌱</span>
+      <h3>مشاريع زراعية</h3>
+      <p>أفكار في الزراعة الحديثة وتقطير الأعشاب العطرية من أرض بوفيشة الخصبة.</p>
+      <span class="card-tag">زراعة</span>
+    </div>
+    <div class="card reveal">
+      <span class="card-icon">🔭</span>
+      <h3>رؤى مستقبلية</h3>
+      <p>تأملات في مستقبل التقنية والمجتمع والاقتصاد من منظور إسلامي حضاري.</p>
+      <span class="card-tag">مستقبل</span>
+    </div>
+  </div>
+</section>
+
+<hr class="sep">
+
+<!-- SECTION 5: الخدمات -->
+<section id="services">
+  <div class="section-header reveal">
+    <div class="section-number">٠٥</div>
+    <div class="section-title-group">
+      <h2>الخدمات</h2>
+      <p>ما أقدّمه لك</p>
+    </div>
+  </div>
+
+  <div class="services-list">
+    <div class="service-item reveal">
+      <span class="service-icon">📚</span>
+      <div>
+        <h4>كتب رقمية</h4>
+        <p>مؤلفات في التطوير الذاتي والأدب والفكر الإسلامي</p>
+      </div>
+    </div>
+    <div class="service-item reveal">
+      <span class="service-icon">💻</span>
+      <div>
+        <h4>تطبيقات ويب</h4>
+        <p>تطبيقات مخصصة للأفراد والمشاريع الصغيرة</p>
+      </div>
+    </div>
+    <div class="service-item reveal">
+      <span class="service-icon">🎙️</span>
+      <div>
+        <h4>محتوى إسلامي</h4>
+        <p>نصوص وخواطر ومقاطع للمنصات الرقمية</p>
+      </div>
+    </div>
+    <div class="service-item reveal">
+      <span class="service-icon">📝</span>
+      <div>
+        <h4>كتابة إبداعية</h4>
+        <p>قصائد وخواطر وقصص مخصصة بالطلب</p>
+      </div>
+    </div>
+    <div class="service-item reveal">
+      <span class="service-icon">🌿</span>
+      <div>
+        <h4>استشارات زراعية</h4>
+        <p>دراسات جدوى للمشاريع الزراعية الصغيرة</p>
+      </div>
+    </div>
+    <div class="service-item reveal">
+      <span class="service-icon">💡</span>
+      <div>
+        <h4>أفكار ريادية</h4>
+        <p>استشارات في تطوير الأفكار وبناء المشاريع</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<hr class="sep">
+
+<!-- SECTION 6: تواصل -->
+<section id="contact">
+  <div class="contact-box reveal">
+    <h3>تواصل معي</h3>
+    <p>هل عندك سؤال، فكرة، أو تريد التعاون؟<br>أنا هنا وسعيد بكل تواصل.</p>
+    <div class="contact-links">
+      <a href="https://facebook.com" class="btn btn-gold" target="_blank">📘 فيسبوك</a>
+      <a href="https://tiktok.com" class="btn btn-outline" target="_blank">🎵 تيك توك</a>
+      <a href="mailto:your@email.com" class="btn btn-outline">✉️ مراسلة</a>
+    </div>
+  </div>
+</section>
+
+<!-- FOOTER -->
+<footer>
+  <span class="footer-name">ابن الملاكم البوفيشي</span>
+  <p>بوفيشة، سوسة، تونس &nbsp;·&nbsp; جميع الحقوق محفوظة</p>
+  <p style="margin-top:0.5rem; color: rgba(201,168,76,0.4)">﴿ وَقُلْ رَبِّ زِدْنِي عِلْمًا ﴾</p>
+</footer>
+
+<script>
+  // Scroll reveal
+  const reveals = document.querySelectorAll('.reveal');
+  const observer = new IntersectionObserver((entries) => {
+    entries.forEach((entry, i) => {
+      if (entry.isIntersecting) {
+        setTimeout(() => {
+          entry.target.classList.add('visible');
+        }, 100);
+        observer.unobserve(entry.target);
+      }
+    });
+  }, { threshold: 0.1 });
+
+  reveals.forEach(el => observer.observe(el));
+</script>
+</body>
+</html>
